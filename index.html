@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#eef1fa">
-  <meta name="description" content="Pujazo llega pronto: subastas en vivo, pujas emocionantes y productos que quieres ganar.">
+  <meta name="description" content="Pujazo llega pronto. Cuenta regresiva para la primera subasta: Xbox Series S.">
   <title>Pujazo — Próximamente</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -329,21 +329,6 @@
       filter: drop-shadow(0 16px 18px rgb(29 37 75 / 20%));
       animation: xbox-float 6.5s ease-in-out infinite;
     }
-    .art-label {
-      position: absolute;
-      inset-block-start: 17px;
-      inset-inline-start: 17px;
-      padding: 7px 11px;
-      border: 1px solid rgb(255 255 255 / 65%);
-      border-radius: var(--radius-pill);
-      background: rgb(255 255 255 / 52%);
-      color: oklch(34% .06 275);
-      font-size: .73rem;
-      font-weight: 800;
-      letter-spacing: .04em;
-      -webkit-backdrop-filter: blur(12px);
-      backdrop-filter: blur(12px);
-    }
     .preview-data { padding: 18px 10px 8px; }
     .preview-data h2 { font-size: 1.25rem; }
     .preview-meta {
@@ -356,19 +341,35 @@
       color: var(--color-muted);
       font-size: .86rem;
     }
-    .live-state { display: inline-flex; align-items: center; gap: 7px; }
-    .live-state::before {
+    .auction-state { display: inline-flex; align-items: center; gap: 7px; color: var(--color-accent); font-weight: 700; }
+    .auction-state::before {
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: oklch(60% .15 150);
-      box-shadow: 0 0 0 4px rgb(71 170 124 / 12%);
+      background: var(--color-accent);
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-accent) 14%, transparent);
       content: "";
     }
+    .auction-countdown { margin-block-start: 18px; }
+    .countdown-title { margin-block-end: 8px; color: var(--color-muted); font-size: .8rem; font-weight: 700; }
+    .countdown-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    .countdown-unit {
+      display: grid;
+      justify-items: center;
+      gap: 3px;
+      padding: 9px 5px;
+      border: 1px solid var(--lg-edge);
+      border-radius: 14px;
+      background: color-mix(in srgb, var(--lg-glass) 60%, transparent);
+      box-shadow: inset 0 1px 0 var(--glass-shine);
+      font-variant-numeric: tabular-nums;
+    }
+    .countdown-unit strong { color: var(--color-accent); font: 700 clamp(1.05rem, 3vw, 1.4rem)/1.1 var(--font-display); }
+    .countdown-unit span { color: var(--color-muted); font-size: .65rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
     .preview-divider {
       display: flex;
       align-items: end;
-      justify-content: space-between;
+      justify-content: flex-start;
       gap: 12px;
       margin-block-start: 16px;
       padding-block-start: 14px;
@@ -377,33 +378,6 @@
     .price-label { display: block; color: var(--color-muted); font-size: .75rem; }
     .preview-price { color: var(--color-ink); font: 700 1.8rem/1.1 var(--font-display); }
     .preview-note { margin-block-start: 10px; color: var(--color-muted); font-size: .76rem; }
-    .preview-clock {
-      padding: 7px 10px;
-      border: 1px solid var(--lg-edge);
-      border-radius: 12px;
-      background: var(--lg-glass);
-      color: var(--color-ink-2);
-      font-variant-numeric: tabular-nums;
-      font-weight: 700;
-    }
-    .float-tag {
-      position: absolute;
-      z-index: 2;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 12px 16px;
-      border-radius: 18px;
-      color: var(--color-ink-2);
-      font-size: .84rem;
-      font-weight: 700;
-      animation: tag-float 6s ease-in-out infinite;
-    }
-    .float-tag svg { width: 21px; height: 21px; flex: 0 0 auto; fill: var(--color-accent); }
-    .float-tag--top { inset-block-start: 10%; inset-inline-end: -4%; animation-delay: -2s; }
-    .float-tag strong { display: block; color: var(--color-ink); font-size: .93rem; }
-    .float-tag span { display: block; color: var(--color-muted); font-size: .72rem; font-weight: 500; }
-
     .how-it-works { padding-block: 34px 92px; }
     .section-heading { max-width: 720px; margin: 0 auto 30px; text-align: center; }
     .section-heading p { margin-block-start: 12px; color: var(--color-muted); }
@@ -464,10 +438,6 @@
       0%, 100% { transform: translateY(0) rotate(1.5deg); }
       50% { transform: translateY(-9px) rotate(-.5deg); }
     }
-    @keyframes tag-float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-7px); }
-    }
     @keyframes ambient-drift {
       from { transform: translate3d(-2%, -1%, 0) scale(.96); }
       to { transform: translate3d(3%, 2%, 0) scale(1.05); }
@@ -488,7 +458,6 @@
       .auction-art { min-height: 240px; }
       .product-mark { height: 240px; }
       .xbox-product { max-height: 240px; }
-      .float-tag--top { inset-inline-end: -1%; }
     }
     @media (max-width: 680px) {
       .site-nav { width: calc(100% - 24px); min-height: 58px; }
@@ -503,7 +472,6 @@
       .hero-footnote { text-align: center; }
       .showcase { width: min(100%, 440px); min-height: 420px; margin-inline: auto; }
       .auction-preview { width: min(100% - 24px, 400px); }
-      .float-tag--top { inset-block-start: 4%; inset-inline-end: 0; }
       .how-it-works { padding-block: 24px 64px; }
       .feature-grid { grid-template-columns: minmax(0, 1fr); }
       .feature-card { min-height: auto; }
@@ -517,7 +485,6 @@
       .auction-art { min-height: 220px; }
       .product-mark { height: 220px; }
       .xbox-product { max-height: 220px; }
-      .float-tag { padding: 10px 12px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
@@ -551,28 +518,30 @@
         <p class="hero-footnote">Una experiencia de subastas completamente nueva. Disponible pronto.</p>
       </div>
 
-      <div class="showcase" id="adelanto" aria-label="Vista previa de una subasta de Pujazo">
-        <div class="float-tag float-tag--top glass lg-glass" data-variant="clear">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10A10.01 10.01 0 0 0 12 2Zm1 15h-2v-2h2Zm2.07-7.75-.9.92A3.5 3.5 0 0 0 13 13h-2v-.5a4 4 0 0 1 1.17-2.83l1.24-1.26A2 2 0 1 0 10 7H8a4 4 0 1 1 7.07 2.25Z"/></svg>
-          <div><strong>En tiempo real</strong><span>Cada puja cuenta</span></div>
-        </div>
-
-        <article class="auction-preview glass lg-glass" data-variant="clear" aria-label="Ejemplo de tarjeta de subasta, no interactiva">
+      <div class="showcase" id="adelanto" aria-label="Vista previa de la primera subasta de Pujazo">
+        <article class="auction-preview glass lg-glass" data-variant="clear" aria-label="Vista previa de la primera subasta: Xbox Series S">
           <div class="auction-art">
-            <span class="art-label">VISTA PREVIA</span>
             <div class="product-mark">
-              <img class="xbox-product" src="./xbox-series-x.png" alt="Xbox Series X con control inalámbrico blanco" fetchpriority="high">
+              <img class="xbox-product" src="./xbox-series-s.png" alt="Xbox Series S con control inalámbrico blanco" fetchpriority="high">
             </div>
           </div>
           <div class="preview-data">
-            <h2>Xbox Series X</h2>
+            <h2>Xbox Series S</h2>
             <div class="preview-meta">
-              <span class="live-state">Subasta de ejemplo</span>
-              <span>Líder: <strong>@alex</strong></span>
+              <span class="auction-state">Primera subasta</span>
+            </div>
+            <div class="auction-countdown">
+              <p class="countdown-title">Comienza en</p>
+              <div class="countdown-grid" id="auction-countdown" data-target="2026-12-18T11:13:17-06:00" role="timer" aria-label="Cuenta regresiva para la primera subasta de Xbox Series S">
+                <div class="countdown-unit"><strong id="countdown-days">02</strong><span>Días</span></div>
+                <div class="countdown-unit"><strong id="countdown-hours">00</strong><span>Horas</span></div>
+                <div class="countdown-unit"><strong id="countdown-minutes">00</strong><span>Min</span></div>
+                <div class="countdown-unit"><strong id="countdown-seconds">00</strong><span>Seg</span></div>
+              </div>
+              <p class="visually-hidden" id="countdown-announcement" role="status"></p>
             </div>
             <div class="preview-divider">
-              <div><span class="price-label">Precio actual</span><strong class="preview-price">$0.12</strong></div>
-              <span class="preview-clock" aria-label="Ejemplo de tiempo restante">00:20</span>
+              <div><span class="price-label">Precio inicial</span><strong class="preview-price">$0.00</strong></div>
             </div>
             <p class="preview-note">Cada puja: 1 crédito ($0.50) · suma $0.01</p>
           </div>
@@ -634,6 +603,40 @@
     }
 
     toggle.addEventListener("click", () => setTheme(root.dataset.modo !== "oscuro"));
+
+    const countdown = document.getElementById("auction-countdown");
+    const auctionStart = new Date(countdown.dataset.target).getTime();
+    const countdownFields = {
+      days: document.getElementById("countdown-days"),
+      hours: document.getElementById("countdown-hours"),
+      minutes: document.getElementById("countdown-minutes"),
+      seconds: document.getElementById("countdown-seconds")
+    };
+    let countdownInterval;
+
+    function updateAuctionCountdown() {
+      const remainingSeconds = Math.ceil(Math.max(0, auctionStart - Date.now()) / 1000);
+      const days = Math.floor(remainingSeconds / 86400);
+      const hours = Math.floor(remainingSeconds % 86400 / 3600);
+      const minutes = Math.floor(remainingSeconds % 3600 / 60);
+      const seconds = remainingSeconds % 60;
+
+      countdownFields.days.textContent = String(days).padStart(2, "0");
+      countdownFields.hours.textContent = String(hours).padStart(2, "0");
+      countdownFields.minutes.textContent = String(minutes).padStart(2, "0");
+      countdownFields.seconds.textContent = String(seconds).padStart(2, "0");
+
+      if (remainingSeconds === 0) {
+        document.getElementById("countdown-announcement").textContent =
+          "La cuenta regresiva para la primera subasta de Xbox Series S terminó.";
+        window.clearInterval(countdownInterval);
+      }
+    }
+
+    updateAuctionCountdown();
+    if (auctionStart > Date.now()) {
+      countdownInterval = window.setInterval(updateAuctionCountdown, 1000);
+    }
   </script>
 </body>
 </html>
