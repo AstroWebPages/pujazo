@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#eef1fa">
-  <meta name="description" content="Pujazo llega pronto. Cuenta regresiva para la primera subasta: Xbox Series S.">
-  <title>Pujazo — Próximamente</title>
+  <meta name="description" content="La actualización de Pujazo está en pausa mientras esperamos una resolución del equipo de Google.">
+  <title>Pujazo — Actualización en pausa</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
@@ -287,6 +287,13 @@
       transition: transform .35s cubic-bezier(.16, 1, .3, 1), box-shadow .35s ease;
     }
     .auction-preview:hover { transform: translateY(-6px) rotate(0); }
+    .status-poster {
+      width: min(100%, 520px);
+      height: auto;
+      border: 1px solid var(--lg-edge);
+      border-radius: 32px;
+      box-shadow: var(--shadow-card);
+    }
     .auction-art {
       position: relative;
       display: grid;
@@ -506,47 +513,23 @@
   <main id="contenido">
     <section class="page hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <span class="eyebrow">Próximamente</span>
-        <h1 id="hero-title">La emoción de ganar empieza con <span>Pujazo.</span></h1>
-        <p>Un nuevo espacio para descubrir grandes productos, seguir cada segundo y competir en subastas en vivo. Tu próxima gran oportunidad está por llegar.</p>
-        <div class="hero-actions">
-          <a class="button-primary" href="https://www.instagram.com/astrowebsv/" target="_blank" rel="noopener noreferrer">Síguenos en Instagram
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.3 5.3a1 1 0 0 1 1.4 0l6 6a1 1 0 0 1 0 1.4l-6 6a1 1 0 1 1-1.4-1.4l4.3-4.3H4a1 1 0 1 1 0-2h13.6l-4.3-4.3a1 1 0 0 1 0-1.4Z"/></svg>
-          </a>
-          <a class="button-secondary" href="#como-funciona">Cómo funciona</a>
+        <span class="eyebrow">Aviso importante</span>
+        <h1 id="hero-title">Actualización en <span>pausa.</span></h1>
+        <p>Estamos esperando la resolución del equipo de Google Cloud sobre un problema con nuestro servidor. Desplegaremos la actualización en cuanto quede solucionado.</p>
+        <div class="auction-countdown" aria-label="Tiempo de espera">
+          <p class="countdown-title">Esperando resolución del equipo de Google</p>
+          <div class="countdown-grid" id="waiting-timer" role="timer" aria-label="Tiempo transcurrido desde que abriste esta página esperando resolución del equipo de Google">
+            <div class="countdown-unit"><strong id="waiting-days">00</strong><span>Días</span></div>
+            <div class="countdown-unit"><strong id="waiting-hours">00</strong><span>Horas</span></div>
+            <div class="countdown-unit"><strong id="waiting-minutes">00</strong><span>Min</span></div>
+            <div class="countdown-unit"><strong id="waiting-seconds">00</strong><span>Seg</span></div>
+          </div>
         </div>
-        <p class="hero-footnote">Mantente al tanto en nuestras redes: pronto anunciaremos más novedades sobre la primera subasta.</p>
+        <p class="hero-footnote">El contador muestra el tiempo transcurrido desde que abriste esta página.</p>
       </div>
 
-      <div class="showcase" id="adelanto" aria-label="Vista previa de la primera subasta de Pujazo">
-        <article class="auction-preview glass lg-glass" data-variant="clear" aria-label="Vista previa de la primera subasta: Xbox Series S">
-          <div class="auction-art">
-            <div class="product-mark">
-              <img class="xbox-product" src="./xbox-series-s.png" alt="Xbox Series S con control inalámbrico blanco" fetchpriority="high">
-            </div>
-          </div>
-          <div class="preview-data">
-            <h2>Xbox Series S</h2>
-            <div class="preview-meta">
-              <span class="auction-state">Primera subasta</span>
-            </div>
-            <div class="auction-countdown">
-              <p class="countdown-title">Comienza en</p>
-              <div class="countdown-grid" id="auction-countdown" data-target="2026-12-18T11:13:17-06:00" role="timer" aria-label="Cuenta regresiva para la primera subasta de Xbox Series S">
-                <div class="countdown-unit"><strong id="countdown-days">02</strong><span>Días</span></div>
-                <div class="countdown-unit"><strong id="countdown-hours">00</strong><span>Horas</span></div>
-                <div class="countdown-unit"><strong id="countdown-minutes">00</strong><span>Min</span></div>
-                <div class="countdown-unit"><strong id="countdown-seconds">00</strong><span>Seg</span></div>
-              </div>
-              <p class="visually-hidden" id="countdown-announcement" role="status"></p>
-            </div>
-            <div class="preview-divider">
-              <div><span class="price-label">Precio inicial</span><strong class="preview-price">$0.00</strong></div>
-            </div>
-            <p class="preview-note">Cada puja: 1 crédito ($0.50) · suma $0.01</p>
-          </div>
-        </article>
-
+      <div class="showcase" id="adelanto" aria-label="Aviso sobre la actualización de Pujazo">
+        <img class="status-poster" src="./google-resolution-pause.jpeg" alt="Aviso importante: Actualización en pausa. Estamos esperando que Google Cloud resuelva un problema con nuestro servidor.">
       </div>
     </section>
 
@@ -576,16 +559,16 @@
     </section>
 
     <section class="page closing glass lg-glass" data-variant="clear" aria-labelledby="closing-title">
-      <span class="eyebrow">Muy pronto</span>
-      <h2 id="closing-title">Prepárate para tu próximo Pujazo.</h2>
-      <p>Estamos preparando una nueva forma de vivir las subastas. La cuenta regresiva ya comenzó.</p>
+      <span class="eyebrow">Actualización en pausa</span>
+      <h2 id="closing-title">Estamos esperando que se resuelva el problema.</h2>
+      <p>Desplegaremos la actualización en cuanto el equipo de Google Cloud solucione el problema con nuestro servidor.</p>
       <a class="button-primary" href="#contenido">Volver al inicio</a>
     </section>
   </main>
 
   <footer class="site-footer">
     <a class="brand" href="#contenido">Pujazo</a>
-    <p>Próximamente · Una nueva experiencia de subastas</p>
+    <p>Actualización pausada · Esperamos resolución de Google</p>
   </footer>
 
   <script>
@@ -604,39 +587,44 @@
 
     toggle.addEventListener("click", () => setTheme(root.dataset.modo !== "oscuro"));
 
-    const countdown = document.getElementById("auction-countdown");
-    const auctionStart = new Date(countdown.dataset.target).getTime();
-    const countdownFields = {
-      days: document.getElementById("countdown-days"),
-      hours: document.getElementById("countdown-hours"),
-      minutes: document.getElementById("countdown-minutes"),
-      seconds: document.getElementById("countdown-seconds")
-    };
-    let countdownInterval;
-
-    function updateAuctionCountdown() {
-      const remainingSeconds = Math.ceil(Math.max(0, auctionStart - Date.now()) / 1000);
-      const days = Math.floor(remainingSeconds / 86400);
-      const hours = Math.floor(remainingSeconds % 86400 / 3600);
-      const minutes = Math.floor(remainingSeconds % 3600 / 60);
-      const seconds = remainingSeconds % 60;
-
-      countdownFields.days.textContent = String(days).padStart(2, "0");
-      countdownFields.hours.textContent = String(hours).padStart(2, "0");
-      countdownFields.minutes.textContent = String(minutes).padStart(2, "0");
-      countdownFields.seconds.textContent = String(seconds).padStart(2, "0");
-
-      if (remainingSeconds === 0) {
-        document.getElementById("countdown-announcement").textContent =
-          "La cuenta regresiva para la primera subasta de Xbox Series S terminó.";
-        window.clearInterval(countdownInterval);
+    const waitingTimerStorageKey = "pujazo-landing-wait-started-at";
+    let waitingStartedAt;
+    try {
+      const now = Date.now();
+      const savedStart = Number(localStorage.getItem(waitingTimerStorageKey));
+      waitingStartedAt = Number.isFinite(savedStart) && savedStart > 0 && savedStart <= now
+        ? savedStart
+        : now;
+      if (waitingStartedAt !== savedStart) {
+        localStorage.setItem(waitingTimerStorageKey, String(waitingStartedAt));
       }
+    } catch (error) {
+      console.error("No se pudo guardar el inicio del contador en este navegador.", error);
+      waitingStartedAt = Date.now();
     }
 
-    updateAuctionCountdown();
-    if (auctionStart > Date.now()) {
-      countdownInterval = window.setInterval(updateAuctionCountdown, 1000);
+    const waitingFields = {
+      days: document.getElementById("waiting-days"),
+      hours: document.getElementById("waiting-hours"),
+      minutes: document.getElementById("waiting-minutes"),
+      seconds: document.getElementById("waiting-seconds")
+    };
+
+    function updateWaitingTimer() {
+      const elapsedSeconds = Math.floor((Date.now() - waitingStartedAt) / 1000);
+      const days = Math.floor(elapsedSeconds / 86400);
+      const hours = Math.floor(elapsedSeconds % 86400 / 3600);
+      const minutes = Math.floor(elapsedSeconds % 3600 / 60);
+      const seconds = elapsedSeconds % 60;
+
+      waitingFields.days.textContent = String(days).padStart(2, "0");
+      waitingFields.hours.textContent = String(hours).padStart(2, "0");
+      waitingFields.minutes.textContent = String(minutes).padStart(2, "0");
+      waitingFields.seconds.textContent = String(seconds).padStart(2, "0");
     }
+
+    updateWaitingTimer();
+    window.setInterval(updateWaitingTimer, 1000);
   </script>
 </body>
 </html>
