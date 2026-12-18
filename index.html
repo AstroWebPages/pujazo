@@ -518,14 +518,14 @@
         <p>Estamos esperando la resolución del equipo de Google Cloud sobre un problema con nuestro servidor. Desplegaremos la actualización en cuanto quede solucionado.</p>
         <div class="auction-countdown" aria-label="Tiempo de espera">
           <p class="countdown-title">Esperando resolución del equipo de Google</p>
-          <div class="countdown-grid" id="waiting-timer" role="timer" aria-label="Tiempo transcurrido desde que abriste esta página esperando resolución del equipo de Google">
+          <div class="countdown-grid" id="waiting-timer" data-start="2026-12-18T16:42:00-06:00" role="timer" aria-label="Tiempo transcurrido desde el 18 de diciembre de 2026 a las 16:42, hora UTC-6, esperando resolución del equipo de Google">
             <div class="countdown-unit"><strong id="waiting-days">00</strong><span>Días</span></div>
             <div class="countdown-unit"><strong id="waiting-hours">00</strong><span>Horas</span></div>
             <div class="countdown-unit"><strong id="waiting-minutes">00</strong><span>Min</span></div>
             <div class="countdown-unit"><strong id="waiting-seconds">00</strong><span>Seg</span></div>
           </div>
         </div>
-        <p class="hero-footnote">El contador muestra el tiempo transcurrido desde que abriste esta página.</p>
+        <p class="hero-footnote">Contador desde el 18/12/2026 a las 16:42 (UTC−6).</p>
       </div>
 
       <div class="showcase" id="adelanto" aria-label="Aviso sobre la actualización de Pujazo">
@@ -587,22 +587,8 @@
 
     toggle.addEventListener("click", () => setTheme(root.dataset.modo !== "oscuro"));
 
-    const waitingTimerStorageKey = "pujazo-landing-wait-started-at";
-    let waitingStartedAt;
-    try {
-      const now = Date.now();
-      const savedStart = Number(localStorage.getItem(waitingTimerStorageKey));
-      waitingStartedAt = Number.isFinite(savedStart) && savedStart > 0 && savedStart <= now
-        ? savedStart
-        : now;
-      if (waitingStartedAt !== savedStart) {
-        localStorage.setItem(waitingTimerStorageKey, String(waitingStartedAt));
-      }
-    } catch (error) {
-      console.error("No se pudo guardar el inicio del contador en este navegador.", error);
-      waitingStartedAt = Date.now();
-    }
-
+    const waitingTimer = document.getElementById("waiting-timer");
+    const waitingStartedAt = Date.parse(waitingTimer.dataset.start);
     const waitingFields = {
       days: document.getElementById("waiting-days"),
       hours: document.getElementById("waiting-hours"),
